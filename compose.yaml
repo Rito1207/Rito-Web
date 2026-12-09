@@ -1,0 +1,70 @@
+name: rito-web
+x-build: &build
+  context: .
+  dockerfile: deploy/Dockerfile
+  additional_contexts:
+    chat_src: ../Rito-Demo-Sources/Chatbot-AI
+    loan_src: ../Rito-Demo-Sources/LoanCorp-API
+    dash_src: ../Rito-Demo-Sources/Hynaltiin-sambar
+x-health: &health
+  interval: 15s
+  timeout: 5s
+  retries: 5
+  start_period: 20s
+services:
+  web:
+    image: rito-web:${RELEASE:-local}
+    build: { <<: *build, target: web }
+    restart: unless-stopped
+    ports: ["${BIND_ADDRESS:-127.0.0.1}:3050:3050"]
+    environment:
+      DASHBOARD_HOST: ${DASHBOARD_HOST:?set DASHBOARD_HOST}
+      DASHBOARD_ORIGIN: ${DASHBOARD_ORIGIN:?set DASHBOARD_ORIGIN}
+      NGINX_ENVSUBST_FILTER: ^DASHBOARD_
+    depends_on:
+      dashboard: { condition: service_healthy }
+      chatbot: { condition: service_healthy }
+      loan: { condition: service_healthy }
+    healthcheck:
+      <<: *health
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3050/api/projects.json"]
+  dashboard:
+    image: rito-dashboard:${RELEASE:-local}
+    build: { <<: *build, target: dashboard }
+    restart: unless-stopped
+    environment:
+      PORT: "5311"
+      ZH_ROLE: custom
+      ZH_NO_HTTPS: "1"
+      ZH_PDF_BROWSER: "off"
+      ZH_ADMIN_USER: rito-owner
+      ZH_ADMIN_PASS: ${DASHBOARD_PASSWORD:?set DASHBOARD_PASSWORD}
+    volumes:
+      - dashboard-data:/app/data
+      - dashboard-documents:/app/documents
+    healthcheck:
+      <<: *health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5311/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+  chatbot:
+    image: rito-chatbot:${RELEASE:-local}
+    build: { <<: *build, target: chatbot }
+    restart: unless-stopped
+    environment:
+      PORT: "5312"
+      USE_REAL_API: "false"
+      USE_AI: "false"
+      DISABLE_OCR: "true"
+    healthcheck:
+      <<: *health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5312/widget.html').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+  loan:
+    image: rito-loan:${RELEASE:-local}
+    build: { <<: *build, target: loan }
+    restart: unless-stopped
+    environment: { PORT: "5313" }
+    healthcheck:
+      <<: *health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5313/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+volumes:
+  dashboard-data:
+  dashboard-documents:

@@ -1,0 +1,46 @@
+.examples-note { color: var(--muted); margin-block: 18px 32px; line-height: 1.6 }
+.project-demos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
+.project-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(18px, 2vw, 30px);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #0b1926;
+}
+.project-demo h2 { font-size: clamp(23px, 2.3vw, 34px); overflow-wrap: anywhere }
+.project-demo h1 { overflow-wrap: anywhere }
+.project-demo p { color: var(--muted); max-inline-size: 54ch; line-height: 1.65; text-wrap: pretty }
+.project-demo form { display: grid; justify-items: start; gap: 12px; margin-top: auto }
+.project-demo label { display: grid; width: 100%; gap: 7px; font-size: var(--type-label); font-weight: 520 }
+.project-demo select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #425766;
+  border-radius: 4px;
+  background: #08131e;
+  color: inherit;
+  font: inherit;
+  color-scheme: dark;
+}
+.project-demo select:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px }
+.project-run { padding: 9px 14px; border: 0; border-radius: 4px; background: var(--mint); color: #071c1c; cursor: pointer; font-weight: 650 }
+.project-live { color: var(--mint); text-decoration: underline }
+.project-command code { overflow-wrap: anywhere; color: #d4e6f1 }
+.project-run:disabled { opacity: .65; cursor: wait }
+.project-result {
+  min-height: 78px;
+  padding: 12px;
+  border-left: 2px solid var(--mint);
+  background: #08131e;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  .project-demos { grid-template-columns: minmax(0, 1fr) }
+}

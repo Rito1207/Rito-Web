@@ -1,0 +1,182 @@
+/* Shared portfolio header and home composition. */
+:root:has(.hero, .page-back) {
+  --header: 52px;
+  --paper: #faf9f6;
+  --ink: #0a0a09;
+  --signal: #e8420b;
+  --home-header-surface: var(--ink);
+}
+#root:has(.hero, .page-back) .shell { width: min(calc(100% - clamp(32px, 3vw, 72px)), 1920px) }
+#root:has(.hero, .page-back) .header-inner { display: grid; grid-template-columns: 1fr auto 1fr }
+#root:has(.hero, .page-back) .header-inner .brand { grid-column: 2; grid-row: 1; justify-self: center }
+.header-work { grid-column: 3; grid-row: 1; justify-self: end; padding: 7px 14px; background: var(--paper); color: var(--ink); font-size: .8rem; font-weight: 600 }
+.header-work:hover { background: var(--signal); color: white }
+.header-plan {
+  grid-area: 1 / 1;
+  justify-self: start;
+  margin-inline-start: 44px;
+  padding-block: 10px;
+  color: white;
+  font-size: clamp(.76rem, 1vw, .92rem);
+  font-weight: 600;
+}
+.header-plan:is(:hover, [aria-current="page"]) { text-decoration: underline; text-underline-offset: 5px }
+@media (max-width: 360px) {
+  #root:has(.hero, .page-back) .header-inner { grid-template-columns: auto auto 1fr auto; gap: 4px }
+  .header-plan { grid-column: 2; margin-inline-start: 0 }
+  #root:has(.hero, .page-back) .header-inner .brand { grid-column: 3 }
+  .header-work { grid-column: 4 }
+}
+#root:has(.hero, .page-back) .menu {
+  display: grid; grid-row: 1; grid-column: 1; justify-self: start;
+  width: 44px; height: 44px; place-content: center; gap: 6px;
+  border: 0; background: transparent;
+}
+#root:has(.hero, .page-back) .menu i { width: 23px; height: 1px; background: currentColor }
+#root:has(.hero, .page-back) nav { display: none }
+#root:has(.hero, .page-back) nav.open {
+  display: grid; position: absolute; inset: 100% 0 auto; gap: 0;
+  padding: 16px 4vw 32px; background: var(--ink); border-bottom: 1px solid #444;
+}
+#root:has(.hero, .page-back) nav a { width: fit-content; color: white; font-size: clamp(1.25rem, 3vw, 3rem) }
+.hero::after { display: none }
+#root:has(.page-back) header { background: var(--ink); color: white }
+#root:has(.page-back) nav a[aria-current] { color: #ff885e }
+#root:has(.page-back) {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  --muted: #55554f;
+  --rule: #cac9c3;
+}
+#root:has(.page-back) main { flex: 1 }
+#root:has(.page-back) footer { color: var(--ink) }
+#root:has(.page-back) footer .mark { background: var(--ink) }
+#root:has(.page-back) :focus-visible { outline-color: #c24214 }
+.page-back { border: 1px solid currentColor; border-radius: 0; background: transparent; color: var(--ink) }
+.page-back:hover { background: var(--ink); color: white }
+.about h1, #process .about-intro h1, .examples-page h1 {
+  font-size: clamp(2.8rem, 6.4vw, 7.8rem);
+  font-weight: 530;
+  letter-spacing: -.06em;
+  line-height: 1.02;
+}
+.about .timeline li { border-color: var(--rule) }
+.about .timeline li::before { background: var(--signal); box-shadow: none }
+.about .dates, #process .steps li::before { color: #a2330c }
+.about .role { color: #45453f }
+#process .steps li { font-size: clamp(1.3rem, 2.25vw, 2.8rem); line-height: 1.22; letter-spacing: -.035em }
+.examples-page .status::before { background: var(--signal) }
+.examples-page .project-demos { gap: clamp(32px, 4vw, 70px) }
+.examples-page .project-demo { background: transparent; border: none; border-radius: 0; padding: 0 }
+.examples-page .project-cover { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; background: #e9e7e1; filter: grayscale(1); transition: filter .2s }
+.examples-page .project-demo:is(:hover, :focus-within) .project-cover { filter: grayscale(0) }
+.examples-page .project-run { background: var(--ink); color: white; border-radius: 0 }
+.examples-page .project-run:is(:hover,:focus-visible) { background: #af350c }
+main > .project-demo { color: white; --muted: #c6cdd1 }
+.hero-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  column-gap: 3vw; row-gap: clamp(30px, 6vh, 85px);
+  padding-block: clamp(44px, 10vh, 150px) 90px;
+  min-block-size: calc(100svh - var(--header));
+}
+.hero-still { width: 70%; max-width: 300px; aspect-ratio: 1.25; object-fit: cover; filter: grayscale(1); align-self: start }
+.hero h1 { grid-column: 2; align-self: center; font-size: clamp(3rem, 7vw, 9rem); letter-spacing: -.065em; font-weight: 560; line-height: 1.02 }
+.hero h1 small { display: block; font: inherit; font-size: .78em }
+.hero p { margin: 0; align-self: end; padding-bottom: 1em; line-height: 1.45 }
+.hero-links { align-self: end; width: 85%; justify-self: center; margin: 0 }
+.hero-card--about, .hero-card--about:hover { background: var(--signal); color: white }
+.hero-card-arrow { transition: translate .2s ease }
+.hero-card:hover .hero-card-arrow { translate: 3px -3px }
+.hero-scroll { inset-block-end: 18px }
+.employer-strip { display: flex; background: var(--ink); color: white }
+.employer-strip a { flex: 1; padding: clamp(20px, 3vw, 58px) 8px; min-width: 0; text-align: center; align-content: center; border: 1px solid #262626; font-weight: 620; font-size: clamp(.8rem, 1.8vw, 2rem); line-height: 1.2; letter-spacing: -.035em }
+.employer-strip a:is(:hover,:focus-visible) { background: #222 }
+.home-section, .home-index { background: var(--paper); color: var(--ink) }
+.home-about, .home-section--example, .home-section--process { position: relative; padding-top: clamp(134px, 19vw, 320px) }
+.home-about::before, .home-section--example::before, .home-section--process::before {
+  content: ''; position: absolute; inset: -1px 0 auto; height: clamp(90px, 12vw, 210px); pointer-events: none;
+  background: radial-gradient(ellipse 80% 100% at 50% 0, var(--ink) 42%, #555 65%, var(--paper) 100%);
+}
+.home-section-lead { font-weight: 510 }
+.home-reveal { width: 90%; margin-left: auto }
+.home-index { padding-block: clamp(56px, 8vw, 132px) }
+.home-index h2 { font-size: .9rem; margin-bottom: 36px }
+.index-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw }
+.index-links a { display: flex; gap: .4em; padding: .28em 0; border-bottom: 1px solid #d9d9d4; align-items: baseline; font-size: clamp(1.45rem, 3.1vw, 3.7rem); line-height: 1.2; letter-spacing: -.055em }
+.index-links span { font-size: .5em; color: #777 }
+.index-links [data-active=true] span { color: var(--signal) }
+.index-preview { margin: 0; min-width: 0; align-self: start }
+.index-preview img, .index-preview strong { width: 100%; height: clamp(150px, 20vw, 360px); object-fit: contain; background: #e8e6df }
+.index-preview strong { display: grid; place-items: center; font-size: clamp(1.7rem, 4vw, 5rem); letter-spacing: -.06em; font-weight: 550 }
+.index-preview figcaption { min-height: 4.8em; padding-top: .7em; max-width: 50ch }
+.home-section--example { background: var(--ink); color: var(--paper) }
+.home-section--example::before { background: radial-gradient(ellipse 80% 100% at 50% 100%, var(--ink) 42%, #777 65%, var(--paper) 100%) }
+.home-section--example .home-section-inner { display: block }
+.home-section--example .home-section-lead { width: min(100%, 23ch); margin: .8em auto }
+.work-gallery { gap: 12vw; padding-inline: 3vw; align-items: start }
+.work-gallery a:nth-child(odd) { margin-top: 34% }
+.work-gallery a:nth-child(even) { margin-top: 0 }
+.work-print img { aspect-ratio: 1.42; object-fit: contain; background: #e6e3db }
+.work-print { position: relative }
+.work-pointer { display: none }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-print:hover::after {
+    content: ''; position: absolute; inset-inline: 0; top: var(--pointer-y, 50%);
+    height: 1px; background: var(--signal); pointer-events: none;
+  }
+  .work-print:hover .work-pointer {
+    position: absolute; z-index: 1; display: grid; place-items: center;
+    width: 64px; height: 54px; left: clamp(0px, var(--pointer-x, 50%), calc(100% - 64px));
+    top: clamp(0px, var(--pointer-y, 50%), calc(100% - 54px));
+    background: #bd350b; color: white; pointer-events: none; font-size: .8rem;
+  }
+}
+.experience-spread { background: var(--paper); color: var(--ink); padding-block: 4vw clamp(64px, 8vw, 144px) }
+.experience-spread h2 { margin-bottom: 1em; font-size: clamp(2rem, 4vw, 4.5rem); font-weight: 520; letter-spacing: -.055em }
+.experience-columns { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(12px, 2vw, 36px) }
+.experience-columns article { padding: clamp(20px, 2.5vw, 48px); background: #eeede9 }
+.experience-columns article:nth-child(2) { color: white; background: linear-gradient(104deg, #101010 36%, #32322f 62%, #101010 82%) }
+.experience-columns small { font-variant-numeric: tabular-nums }
+.experience-columns h3 { margin: 1.25em 0 .25em; font-size: clamp(1.4rem, 2.4vw, 3rem); letter-spacing: -.045em; line-height: 1.12 }
+.experience-columns p:last-child { border-top: 1px solid currentColor; margin-top: 1.5em; padding-top: 1em }
+#root:has(.hero) .home-footer {
+  flex-wrap: wrap; gap: 32px; color: white; padding: clamp(130px, 16vw, 280px) 3vw 32px;
+  background: radial-gradient(ellipse 80% 105px at 50% 0, var(--paper) 18%, transparent 100%), var(--ink);
+}
+#root:has(.hero) .home-footer .back { color: white }
+#root:has(.hero) .home-footer .mark { background: var(--mint) }
+.footer-links { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 16px 4vw; padding-bottom: 40px; border-bottom: 1px solid #444 }
+.footer-links a:hover { text-decoration: underline }
+@media (max-width: 700px) {
+  .experience-columns { grid-template-columns: 1fr }
+}
+.process-list { list-style: decimal-leading-zero; padding-inline-start: 2em; margin-top: 2em }
+.process-list li { padding: .7em .25em; border-bottom: 1px solid #ccc; font-size: clamp(1rem, 1.8vw, 2rem) }
+.process-list li::marker { color: #af320c; font-size: .75em }
+@media (prefers-reduced-motion: no-preference) {
+  .index-preview { animation: rito-preview-in .24s ease-out }
+  @keyframes rito-preview-in { from { opacity: .4 } }
+  @supports (animation-timeline: view()) {
+    .home-reveal { animation: rito-image-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 100% }
+    @keyframes rito-image-enter { from { clip-path: inset(0 0 0 50%) } to { clip-path: inset(0) } }
+    .hero { view-timeline-name: --hero-exit }
+    .hero-links { animation: rito-card-lift linear both; animation-timeline: --hero-exit; animation-range: exit 0% exit 80% }
+    @keyframes rito-card-lift { to { transform: translateY(-9vh) } }
+  }
+}
+@media (max-width: 700px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 20px; padding-block: 30px 70px }
+  .hero-still { width: 22%; max-height: 92px }
+  .hero h1 { grid-column: 1; font-size: clamp(2.2rem, 11vw, 5rem) }
+  .hero-links { width: 100% }
+  .hero p { padding: 0 }
+  .header-work { padding: 6px 8px; font-size: .73rem }
+  .index-layout { grid-template-columns: 1fr; gap: 24px }
+  .index-preview { display: none }
+  .home-reveal { width: 100% }
+  .work-gallery { grid-template-columns: 1fr; padding: 0; gap: 36px }
+  .work-gallery a:nth-child(odd) { margin-top: 0 }
+}
